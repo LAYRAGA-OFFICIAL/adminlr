@@ -1,0 +1,48 @@
+{
+  "name": "adminlr-desktop",
+  "version": "1.0.0",
+  "description": "ADMINLR Desktop — Standalone Multi-Driver Database Manager by LAYRAGA OFFICIAL",
+  "author": "Dumkis Julmensir Lay Raga <LAYRAGA OFFICIAL>",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable",
+    "build:mac": "electron-builder --mac zip dmg",
+    "build:linux": "electron-builder --linux AppImage tar.gz"
+  },
+  "build": {
+    "appId": "official.layraga.adminlr",
+    "productName": "ADMINLR",
+    "files": [
+      "main.js",
+      "package.json",
+      "../adminlr.php",
+      "../assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../adminlr.php",
+        "to": "adminlr.php"
+      }
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "../assets/logo.png"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.developer-tools",
+      "icon": "../assets/logo.png"
+    },
+    "linux": {
+      "target": ["AppImage", "tar.gz"],
+      "category": "Development",
+      "icon": "../assets/logo.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
