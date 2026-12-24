@@ -3,13 +3,9 @@
   <url>
     <loc>https://adminlr.vercel.app/</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://vercel.app</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>
