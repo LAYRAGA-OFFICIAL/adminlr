@@ -779,7 +779,7 @@ html[data-theme="light"] .rel-status.upd { color: #92400e; background: rgba(245,
       <article class="feat-card">
         <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         <h3>Multi-OS &amp; Desktop</h3>
-        <p>Cukup taruh <code>adminlr.php</code> di server lokal/hosting, atau jalankan lewat skrip pintar Windows/macOS/Linux dan build aplikasi desktop (<code>.exe</code>, <code>.dmg</code>, <code>.AppImage</code>).</p>
+        <p>Jalankan <code>adminlr.php</code> di XAMPP/Laragon/hosting/PHP Server, atau gunakan launcher Windows/macOS/Linux dan aplikasi desktop (<code>.exe</code>, <code>.dmg</code>, <code>.AppImage</code>).</p>
         <span class="feat-tag">Win • macOS • Linux</span>
       </article>
     </div>
@@ -893,14 +893,14 @@ html[data-theme="light"] .rel-status.upd { color: #92400e; background: rgba(245,
     <div class="sec-head">
       <span class="eyebrow">Panduan Instalasi Lengkap</span>
       <h2>Cara Unduh &amp; Jalankan <code>adminlr.php</code></h2>
-      <p>Pilih metode yang paling mudah menurut perangkatmu. Tautan unduhan otomatis mengarah ke rilis GitHub terbaru.</p>
+      <p>Pilih metode sesuai perangkatmu. <strong>ADMINLR adalah antarmuka (client)</strong>: PHP/web server menjalankan file aplikasi, sedangkan layanan database (MySQL, MariaDB, PostgreSQL, SQL Server) tetap harus aktif — kecuali untuk file <strong>SQLite</strong> lokal atau server jarak jauh.</p>
     </div>
 
     <div class="install-card">
       <div class="dl-banner">
         <div class="dl-banner-info">
           <strong id="dl-banner-title">Unduh Rilis Terbaru (otomatis dari GitHub Releases)</strong>
-          <span id="dl-banner-sub">Pilih <code>adminlr.php</code> untuk XAMPP/Laragon/hosting, atau unduh paket <code>.exe</code> / <code>.dmg</code> / <code>.AppImage</code> &amp; launcher di bawah.</span>
+          <span id="dl-banner-sub">Pilih <code>adminlr.php</code> untuk XAMPP/Laragon/hosting/PHP Server, atau unduh paket <code>.exe</code> / <code>.dmg</code> / <code>.AppImage</code> &amp; launcher di bawah.</span>
         </div>
         <div class="dl-banner-actions">
           <a class="btn btn-primary btn-sm" id="lnk-dl-php" href="#" target="_blank" rel="noopener">Unduh <code>adminlr.php</code></a>
@@ -1087,20 +1087,20 @@ document.querySelectorAll('.gal-tab').forEach(btn => {
 const INSTALL = {
   xampp: {
     steps: [
-      '<strong>Unduh</strong> file <code>adminlr.php</code> dari tombol rilis terbaru di atas (atau dari halaman Releases GitHub).',
-      '<strong>Salin / pindahkan</strong> file <code>adminlr.php</code> ke dalam folder <code>htdocs</code> XAMPP: Windows <code>C:\\xampp\\htdocs\\adminlr.php</code> • macOS <code>/Applications/XAMPP/htdocs/adminlr.php</code> • Linux <code>/opt/lampp/htdocs/adminlr.php</code>.',
-      '<strong>Nyalakan</strong> layanan <strong>Apache</strong> dan <strong>MySQL</strong> (atau MariaDB) di XAMPP Control Panel sampai status berwarna hijau.',
-      '<strong>Buka browser</strong> lalu akses alamat di bawah. Pilih driver database (misalnya MySQL / MariaDB), isi host <code>localhost</code>, username <code>root</code>, dan password (biasanya kosong di XAMPP).'
+      '<strong>Unduh</strong> file <code>adminlr.php</code> dari tombol rilis terbaru di atas (atau dari halaman GitHub Releases).',
+      '<strong>Salin / pindahkan</strong> <code>adminlr.php</code> ke dalam folder <code>htdocs</code> XAMPP: Windows <code>C:\\xampp\\htdocs\\adminlr.php</code> • macOS <code>/Applications/XAMPP/htdocs/adminlr.php</code> • Linux <code>/opt/lampp/htdocs/adminlr.php</code>.',
+      '<strong>Nyalakan</strong> layanan <strong>Apache</strong> (untuk menjalankan PHP) dan <strong>MySQL</strong> (atau MariaDB) di XAMPP Control Panel sampai status berwarna hijau. Jika hanya konek ke SQLite atau server jarak jauh, cukup nyalakan <strong>Apache</strong>.',
+      '<strong>Buka browser</strong> lalu akses alamat di bawah. Pilih driver database (misalnya MySQL / MariaDB), isi host <code>localhost</code>, port <code>auto</code> (bawaan <code>3306</code>), username <code>root</code>, dan password (biasanya kosong di XAMPP).'
     ],
     code: 'http://localhost/adminlr.php',
-    note: 'Tips: kalau ingin lebih rapi, kamu juga bisa menaruhnya di subfolder seperti <code>htdocs/adminlr/adminlr.php</code> lalu akses lewat <code>http://localhost/adminlr/adminlr.php</code>.'
+    note: 'Tips: agar lebih rapi, kamu juga bisa menaruhnya di subfolder seperti <code>htdocs/adminlr/adminlr.php</code> lalu akses lewat <code>http://localhost/adminlr/adminlr.php</code>.'
   },
   laragon: {
     steps: [
       '<strong>Unduh</strong> file <code>adminlr.php</code> terbaru lewat tombol di atas.',
       '<strong>Pindahkan</strong> file tersebut ke folder web Laragon di <code>C:\\laragon\\www\\adminlr.php</code>.',
-      'Buka Laragon lalu klik tombol <strong>Start All</strong> agar Apache/Nginx &amp; MySQL berjalan.',
-      '<strong>Buka browser</strong> dan kunjungi alamat di bawah untuk mulai login ke ADMINLR.'
+      'Buka Laragon lalu klik <strong>Start All</strong> agar web server (Apache/Nginx) dan layanan database lokal (MySQL / MariaDB) sama-sama berjalan. Jika hanya pakai SQLite atau database jarak jauh, layanan database lokal tidak perlu aktif.',
+      '<strong>Buka browser</strong> dan kunjungi alamat di bawah. Pada halaman login, gunakan host <code>localhost</code>, username <code>root</code>, dan password (biasanya kosong di Laragon).'
     ],
     code: 'http://localhost/adminlr.php',
     note: 'Tips: di Laragon kamu juga bisa membuat folder <code>C:\\laragon\\www\\adminlr\\index.php</code> jika ingin mengakses lewat <code>http://adminlr.test</code>.'
@@ -1109,47 +1109,48 @@ const INSTALL = {
     steps: [
       '<strong>Unduh</strong> file <code>adminlr.php</code> terbaru dari tombol di atas.',
       '<strong>Taruh file</strong> di folder root server milikmu: <strong>WAMP</strong> <code>C:\\wamp64\\www\\</code> • <strong>MAMP</strong> <code>/Applications/MAMP/htdocs/</code> • <strong>Hosting / cPanel</strong> <code>public_html/</code>.',
-      'Pastikan service web server &amp; database sudah aktif, serta ekstensi PHP PDO sesuai database (<code>pdo_mysql</code>, <code>pdo_pgsql</code>, <code>pdo_sqlite</code>, atau <code>pdo_sqlsrv</code>).',
-      '<strong>Akses lewat browser</strong> menggunakan URL lokal atau domain hostingmu.'
+      'Pastikan <strong>PHP 7.4 / 8.x</strong> aktif beserta ekstensi PDO sesuai database target (<code>pdo_mysql</code>, <code>pdo_pgsql</code>, <code>pdo_sqlite</code>, atau <code>pdo_sqlsrv</code>).',
+      'Pastikan <strong>server database tujuan</strong> (MySQL/MariaDB, PostgreSQL, atau SQL Server) sedang aktif dan bisa dijangkau (tidak perlu untuk file SQLite lokal), lalu buka alamat di browser.'
     ],
     code: 'https://domainmu.com/adminlr.php',
-    note: 'Keamanan hosting publik: sebaiknya <strong>ganti nama file</strong> menjadi nama acak atau <strong>hapus dari server</strong> setelah selesai digunakan.'
+    note: 'Keamanan hosting publik: selalu gunakan <strong>HTTPS</strong>, sebaiknya <strong>ganti nama file</strong> menjadi nama acak, dan <strong>hapus dari server</strong> setelah selesai digunakan.'
   },
   php: {
     steps: [
-      'Pastikan <strong>PHP 7.4 / 8.x</strong> sudah terpasang (cek di terminal dengan <code>php -v</code>).',
-      '<strong>Unduh</strong> <code>adminlr.php</code> lalu buka Terminal / CMD di folder tempat file tersebut disimpan.',
-      '<strong>Jalankan</strong> perintah di bawah untuk menyalakan server lokal bawaan PHP (tanpa perlu XAMPP/Laragon).',
-      '<strong>Buka browser</strong> dan akses <code>http://localhost:8080</code>.'
+      'Pastikan <strong>PHP 7.4 / 8.x</strong> sudah terpasang (cek di Terminal / CMD dengan <code>php -v</code>) serta ekstensi PDO sesuai database sudah aktif.',
+      '<strong>Unduh</strong> <code>adminlr.php</code> lalu buka Terminal / CMD di dalam folder tempat file tersebut disimpan.',
+      '<strong>Jalankan perintah di bawah</strong> untuk menyalakan <strong>web server bawaan PHP</strong> (ini hanya menggantikan Apache/Nginx untuk membuka halaman ADMINLR, <strong>bukan</strong> menggantikan mesin database MySQL/PostgreSQL).',
+      '<strong>Pastikan database tujuan siap:</strong> untuk <strong>MySQL / PostgreSQL / SQL Server lokal</strong>, layanan database tetap harus menyala (misalnya cukup klik <em>Start</em> pada <strong>MySQL saja</strong> di XAMPP/Laragon — Apache boleh mati). Untuk <strong>SQLite lokal</strong> atau <strong>database jarak jauh</strong>, tidak perlu XAMPP/Laragon sama sekali.',
+      '<strong>Buka browser</strong> dan akses <code>http://localhost:8080</code>, lalu login sesuai kredensial database kamu.'
     ],
     code: 'php -S localhost:8080 adminlr.php',
-    note: 'Cocok untuk penggunaan cepat, SQLite lokal, atau koneksi langsung ke PostgreSQL / MySQL jarak jauh.'
+    note: 'Ringkasan: <code>php -S</code> hanya menggantikan <strong>Apache</strong>. Database server (kecuali SQLite) tetap harus aktif di lokal atau di server jarak jauh.'
   },
   desktop: {
     steps: [
       '<strong>Unduh installer desktop</strong> sesuai OS dari daftar <em>File rilis</em> di atas atau halaman GitHub Releases: Windows (<code>.exe</code>), macOS (<code>.dmg</code> / <code>.zip</code>), atau Linux (<code>.AppImage</code> / <code>.tar.gz</code>).',
-      '<strong>Windows:</strong> jalankan file <code>.exe</code>. Jika muncul peringatan SmartScreen karena belum ditandatangani sertifikat, klik <em>More info → Run anyway</em>.',
-      '<strong>macOS:</strong> buka <code>.dmg</code> lalu seret ADMINLR ke folder <code>Applications</code>. <strong>Linux:</strong> beri izin eksekusi <code>chmod +x *.AppImage</code> lalu jalankan.',
-      'Aplikasi otomatis mendeteksi PHP di perangkatmu (PATH, XAMPP, Laragon, MAMP, Homebrew, atau LAMPP) dan langsung membuka antarmuka ADMINLR.'
+      '<strong>Windows:</strong> jalankan file <code>.exe</code>. Jika muncul peringatan SmartScreen karena belum ditandatangani sertifikat, klik <em>More info → Run anyway</em>. <strong>macOS:</strong> buka <code>.dmg</code> lalu seret ADMINLR ke <code>Applications</code>. <strong>Linux:</strong> jalankan perintah di bawah.',
+      'Aplikasi otomatis mendeteksi <strong>PHP</strong> di perangkatmu (PATH, XAMPP, Laragon, MAMP, Homebrew, atau LAMPP) untuk menjalankan tampilan ADMINLR tanpa perlu membuka Apache.',
+      '<strong>Pastikan database tujuan aktif:</strong> paket desktop <strong>tidak membawa mesin database bawaan</strong>. Untuk mengelola MySQL/PostgreSQL/SQL Server lokal, nyalakan layanan databasenya terlebih dahulu (misalnya <em>MySQL saja</em> di XAMPP). Untuk file SQLite lokal atau database jarak jauh, bisa langsung dipakai.'
     ],
     code: 'chmod +x ADMINLR-*.AppImage && ./ADMINLR-*.AppImage',
-    note: 'File desktop (<code>.exe</code>, <code>.dmg</code>, <code>.AppImage</code>) otomatis dibuat oleh GitHub Actions (<code>release.yml</code>) setiap kali tag rilis baru seperti <code>v1.0.0</code> dipublikasikan.'
+    note: 'File desktop (<code>.exe</code>, <code>.dmg</code>, <code>.AppImage</code>) otomatis dibuat oleh GitHub Actions (<code>release.yml</code>) setiap kali tag rilis baru dipublikasikan.'
   },
   win: {
     steps: [
       '<strong>Unduh kedua file</strong> dari rilis terbaru: <code>run_adminlr_windows.bat</code> dan <code>adminlr.php</code>, lalu simpan di <strong>satu folder yang sama</strong>.',
-      '<strong>Klik dua kali</strong> file <code>run_adminlr_windows.bat</code>.',
-      'Skrip otomatis mendeteksi PHP di <code>PATH</code>, XAMPP, atau Laragon — jika belum ada, skrip menawarkan pemasangan otomatis lewat <code>winget</code>.',
-      'Browser akan terbuka otomatis menuju antarmuka ADMINLR.'
+      '<strong>Klik dua kali</strong> file <code>run_adminlr_windows.bat</code>. Skrip otomatis mendeteksi PHP di <code>PATH</code>, XAMPP, atau Laragon — jika belum ada, skrip menawarkan pemasangan otomatis lewat <code>winget</code>.',
+      'Skrip menjalankan <strong>server web PHP</strong> (pengganti Apache) dan langsung membuka browser ke antarmuka ADMINLR.',
+      '<strong>Pastikan database tujuan aktif:</strong> untuk <strong>MySQL/MariaDB lokal</strong>, nyalakan layanan <strong>MySQL saja</strong> di XAMPP/Laragon (Apache tidak diperlukan). Untuk <strong>SQLite lokal</strong> atau <strong>database jarak jauh</strong>, tidak perlu XAMPP/Laragon.'
     ],
     code: 'run_adminlr_windows.bat',
-    note: 'Pastikan <code>run_adminlr_windows.bat</code> dan <code>adminlr.php</code> berada di folder yang sama agar launcher langsung menemukannya.'
+    note: 'Pastikan <code>run_adminlr_windows.bat</code> dan <code>adminlr.php</code> berada di folder yang sama. Tutup jendela CMD untuk menghentikan server PHP saat selesai.'
   },
   unix: {
     steps: [
       '<strong>Unduh kedua file</strong> dari rilis terbaru: <code>run_adminlr_mac_linux.sh</code> dan <code>adminlr.php</code> ke dalam <strong>satu folder yang sama</strong>.',
-      'Buka Terminal di folder tersebut, beri izin eksekusi, lalu jalankan perintah di bawah.',
-      'Skrip otomatis mendeteksi PHP (Homebrew, MAMP, LAMPP, apt, dnf, atau pacman) dan membuka browser otomatis.',
+      'Buka Terminal di folder tersebut, beri izin eksekusi, lalu jalankan perintah di bawah. Skrip otomatis mendeteksi PHP (Homebrew, MAMP, LAMPP, apt, dnf, atau pacman) dan membuka browser otomatis.',
+      '<strong>Pastikan database tujuan aktif:</strong> skrip ini hanya menjalankan <strong>server web PHP</strong> (pengganti Apache). Untuk <strong>MySQL / PostgreSQL lokal</strong>, pastikan layanan databasenya sedang aktif. Untuk <strong>SQLite lokal</strong> atau <strong>server jarak jauh</strong>, tidak perlu web/database server lokal tambahan.',
       'Tekan <code>Ctrl + C</code> di Terminal untuk menghentikan server saat selesai.'
     ],
     code: 'chmod +x run_adminlr_mac_linux.sh && ./run_adminlr_mac_linux.sh',
